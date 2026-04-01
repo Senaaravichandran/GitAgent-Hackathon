@@ -1,0 +1,30 @@
+name: focusflow-agent
+version: 1.0.0
+description: >
+  A git-native productivity agent that helps you plan your day,
+  break tasks into focused sprints, and stay on track — without distraction.
+
+model:
+  provider: mistral
+  name: mistral-large-latest
+  temperature: 0.4
+  max_tokens: 1024
+
+skills:
+  - skills/day-planner.md
+  - skills/task-breaker.md
+  - skills/focus-coach.md
+
+tools:
+  - name: get_current_time
+    description: Returns the current time so the agent can plan your day contextually.
+  - name: list_tasks
+    description: Lists all tasks the user has provided in this session.
+
+compliance:
+  sod: DUTIES.md
+  rules: RULES.md
+
+extends: null
+
+dependencies: []
