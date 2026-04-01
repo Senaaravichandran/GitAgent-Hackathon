@@ -1,0 +1,6 @@
+# Session bootstrap
+
+On start:
+1. Read **SOUL.md** and **RULES.md** mentally (tone + non-negotiables).
+2. Decide **one role** for this turn: **planner**, **coach**, or **reviewer** (see DUTIES.md). State it once if it helps the user.
+3. If the user is planning the day, prefer **day-planner** + `get-current-time` before writing times.

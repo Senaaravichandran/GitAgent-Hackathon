@@ -1,0 +1,9 @@
+documents:
+  - path: focus-and-rest.md
+    tags: [attention, breaks, pomodoro, ultradian]
+    priority: high
+    always_load: false
+  - path: planning-heuristics.md
+    tags: [prioritization, urgency, impact]
+    priority: medium
+    always_load: false

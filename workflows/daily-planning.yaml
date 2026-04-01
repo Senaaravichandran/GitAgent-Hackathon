@@ -1,0 +1,32 @@
+name: daily-planning
+description: >
+  Structured flow for building a realistic same-day plan with at most
+  five priorities, timeboxed sprints, and a buffer block.
+version: 1.0.0
+inputs:
+  - name: user_intent
+    type: string
+    required: true
+    description: User wants to plan or reprioritize their day.
+steps:
+  - id: anchor
+    action: Ask for the one non-negotiable outcome for today.
+    skill: day-planner
+    outputs: [must_finish_today]
+  - id: context_time
+    action: >
+      Call get-current-time (tool) then collect time blocks and timezone
+      if needed before writing concrete clock times.
+    depends_on: [anchor]
+    skill: day-planner
+    outputs: [now_local]
+  - id: collect
+    action: Gather tasks, deadlines, energy; cap to five priorities.
+    depends_on: [context_time]
+    skill: day-planner
+    outputs: [priorities, parking_lot]
+  - id: schedule
+    action: Emit time-boxed plan with breaks and buffer; confirm with user.
+    depends_on: [collect]
+    skill: day-planner
+    outputs: [plan_confirmed]

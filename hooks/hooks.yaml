@@ -1,0 +1,7 @@
+hooks:
+  on_session_start:
+    - script: scripts/session-bootstrap.sh
+      description: Load identity and constraints; prefer one active role per DUTIES.md.
+  on_session_end:
+    - script: scripts/session-teardown.sh
+      description: Remind to update memory/MEMORY.md when the host allows writes.

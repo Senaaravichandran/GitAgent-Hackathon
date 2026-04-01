@@ -1,0 +1,2 @@
+# GitAgent skill-loader regex expects LF after --- in SKILL.md (see gitagent skill-loader).
+skills/**/SKILL.md text eol=lf

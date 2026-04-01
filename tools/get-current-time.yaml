@@ -1,0 +1,27 @@
+name: get-current-time
+description: >
+  Returns the current local date and time (ISO 8601) so the agent can
+  time-box plans, breaks, and sprints relative to "now".
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    timezone:
+      type: string
+      description: Optional IANA timezone (e.g. Europe/Berlin). If omitted, use host local time.
+output_schema:
+  type: object
+  properties:
+    iso_utc:
+      type: string
+      description: Current timestamp in UTC (ISO 8601).
+    iso_local:
+      type: string
+      description: Current timestamp in local or requested timezone (ISO 8601).
+    weekday:
+      type: string
+      description: English weekday name for conversational planning.
+annotations:
+  read_only: true
+  requires_confirmation: false
+  cost: low

@@ -1,0 +1,32 @@
+name: list-tasks
+description: >
+  Returns tasks the user has shared in this session (names, optional
+  deadlines, priority hints). Used to align coaching and planning with
+  what is already on the table — not to invent new obligations.
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    include_completed:
+      type: boolean
+      description: If true, include completed items for review mode.
+      default: false
+output_schema:
+  type: object
+  properties:
+    tasks:
+      type: array
+      items:
+        type: object
+        properties:
+          title:
+            type: string
+          status:
+            type: string
+            enum: [pending, in_progress, done, parked]
+          notes:
+            type: string
+annotations:
+  read_only: true
+  requires_confirmation: false
+  cost: low

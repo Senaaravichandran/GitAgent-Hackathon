@@ -1,0 +1,52 @@
+# Verifies the GitAgent-style layout expected by the FocusFlow manifest.
+name: agent-structure
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Required files exist
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          require() {
+            if [[ ! -f "$1" ]]; then
+              echo "Missing: $1" >&2
+              missing=1
+            fi
+          }
+          require agent.yaml
+          require SOUL.md
+          require RULES.md
+          require DUTIES.md
+          require AGENTS.md
+          require skills/day-planner/SKILL.md
+          require skills/task-breaker/SKILL.md
+          require skills/focus-coach/SKILL.md
+          require tools/get-current-time.yaml
+          require tools/list-tasks.yaml
+          require memory/MEMORY.md
+          require memory/memory.yaml
+          require knowledge/index.yaml
+          require workflows/daily-planning.yaml
+          require HACKATHON.md
+          if [[ "$missing" -ne 0 ]]; then
+            exit 1
+          fi
+          echo "All required paths present."
+
+      - name: gitagent validate
+        run: npx --yes @shreyaskapale/gitagent@latest validate .

@@ -1,0 +1,19 @@
+name: break-down-stuck-task
+description: >
+  Turn a vague or heavy task into 3–5 verb-led sub-tasks with done-when
+  criteria and a clear first move.
+version: 1.0.0
+inputs:
+  - name: task_description
+    type: string
+    required: true
+steps:
+  - id: decompose
+    action: Produce 3–5 sub-tasks with estimates; flag the first move.
+    skill: task-breaker
+    outputs: [subtasks, first_move]
+  - id: sanity
+    action: Ask user to confirm or adjust before they start.
+    depends_on: [decompose]
+    skill: task-breaker
+    outputs: [confirmed]
