@@ -5,6 +5,7 @@ on:
   push:
     branches: [main, master]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   verify:
@@ -41,12 +42,30 @@ jobs:
           require memory/MEMORY.md
           require memory/memory.yaml
           require knowledge/index.yaml
+          require knowledge/privacy-and-boundaries.md
           require workflows/daily-planning.yaml
+          require workflows/session-review.yaml
+          require workflows/focus-reentry.yaml
+          require scripts/check-contract.mjs
+          require SECURITY.md
+          require CONTRIBUTING.md
           require HACKATHON.md
           if [[ "$missing" -ne 0 ]]; then
             exit 1
           fi
           echo "All required paths present."
 
+      - name: Contract checks
+        run: node scripts/check-contract.mjs
+
       - name: gitagent validate
         run: npx --yes @shreyaskapale/gitagent@latest validate .
+
+      - name: Export system prompt
+        run: npx --yes @shreyaskapale/gitagent@latest export --format system-prompt -o focusflow-system-prompt.txt
+
+      - name: Upload exported prompt
+        uses: actions/upload-artifact@v4
+        with:
+          name: focusflow-system-prompt
+          path: focusflow-system-prompt.txt
