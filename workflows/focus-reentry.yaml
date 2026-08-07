@@ -1,0 +1,23 @@
+name: focus-reentry
+description: "A small coaching flow for returning to one task after distraction or interruption."
+version: 1.0.0
+inputs:
+  - name: interruption
+    type: string
+    required: true
+    description: What pulled the user away or broke their focus.
+steps:
+  - id: name_state
+    action: Ask one short diagnostic question and acknowledge the interruption without judgment.
+    skill: focus-coach
+    outputs: [state]
+  - id: choose_reentry
+    action: Restate the current task's next physical action and choose a five-minute re-entry sprint.
+    depends_on: [name_state]
+    skill: focus-coach
+    outputs: [reentry_action]
+  - id: check_back
+    action: Ask whether the user wants to continue the existing plan or request a planner handoff.
+    depends_on: [choose_reentry]
+    skill: focus-coach
+    outputs: [next_choice]

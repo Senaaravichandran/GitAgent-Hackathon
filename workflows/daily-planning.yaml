@@ -30,3 +30,8 @@ steps:
     depends_on: [collect]
     skill: day-planner
     outputs: [plan_confirmed]
+  - id: handoff
+    action: If the user reports distraction, overwhelm, or procrastination, hand off to focus-coach without changing the plan.
+    depends_on: [schedule]
+    skill: focus-coach
+    outputs: [coaching_handoff]

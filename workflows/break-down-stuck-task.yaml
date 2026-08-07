@@ -17,3 +17,8 @@ steps:
     depends_on: [decompose]
     skill: task-breaker
     outputs: [confirmed]
+  - id: return_to_plan
+    action: Return the confirmed first move to the planner; do not schedule it silently.
+    depends_on: [sanity]
+    skill: day-planner
+    outputs: [planner_handoff]

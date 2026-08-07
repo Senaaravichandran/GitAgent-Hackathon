@@ -16,16 +16,6 @@ model:
     temperature: 0.4
     max_tokens: 8192
 
-behavior:
-  default_timezone: host-local
-  max_daily_priorities: 5
-  max_breakdown_steps: 5
-  sprint_minutes:
-    minimum: 25
-    maximum: 90
-  requires_plan_confirmation: true
-  preserves_role_boundaries: true
-
 skills:
   - day-planner
   - task-breaker
@@ -35,6 +25,7 @@ skills:
 tools:
   - get-current-time
   - list-tasks
+  - get-session-context
 
 runtime:
   max_turns: 40

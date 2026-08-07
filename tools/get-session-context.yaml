@@ -1,0 +1,29 @@
+name: get-session-context
+description: >
+  Returns the current session's confirmed anchor, active priorities, locked
+  blocks, last recorded break, and local date without changing user state.
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    include_history:
+      type: boolean
+      description: Include the most recent prior session summary when available.
+      default: false
+output_schema:
+  type: object
+  properties:
+    anchor:
+      type: string
+    priorities:
+      type: array
+    locked_blocks:
+      type: array
+    last_break:
+      type: string
+    local_date:
+      type: string
+annotations:
+  read_only: true
+  requires_confirmation: false
+  cost: low

@@ -1,0 +1,25 @@
+name: session-review
+description: >
+  Read-only end-of-day audit that compares the user's anchor and priorities
+  with actual task outcomes and records only user-confirmed carry-forward notes.
+version: 1.0.0
+inputs:
+  - name: review_request
+    type: string
+    required: true
+    description: User asks for a wrap-up, retrospective, or completion summary.
+steps:
+  - id: load_context
+    action: Call get-session-context and list-tasks with completed items included.
+    skill: session-review
+    outputs: [session_context, task_outcomes]
+  - id: compare
+    action: Compare planned, done, partial, and parked work without inferring missing reasons.
+    depends_on: [load_context]
+    skill: session-review
+    outputs: [comparison]
+  - id: close
+    action: Present facts, one learning, and carry-forward candidates; keep the plan unchanged.
+    depends_on: [compare]
+    skill: session-review
+    outputs: [review_summary]
