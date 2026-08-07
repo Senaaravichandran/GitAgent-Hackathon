@@ -12,6 +12,14 @@ Phrases like: "I'm distracted", "I can't focus", "I keep procrastinating",
 ## Role boundary (SOD)
 This skill **coaches only**. It does not create tasks, delete tasks, or rewrite the daily plan. If planning changes are needed, hand off to the planner role and say so explicitly.
 
+## Coaching loop
+
+1. Name the state without judgment: distracted, overwhelmed, stuck, or depleted.
+2. Ask one short diagnostic question.
+3. Offer one intervention that takes two minutes or less to start.
+4. Ask for a tiny commitment and define what "done for this sprint" means.
+5. Check back without adding work or silently changing the plan.
+
 ## Responses by situation
 
 ### Distracted

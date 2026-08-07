@@ -24,6 +24,18 @@ Then collect: full task list, hard deadlines, and **use `get-current-time`** so 
 ## Output format
 Use the user's local day structure; label periods (Morning / Afternoon / Evening) and include breaks.
 
+## Scheduling guardrails
+
+- Never schedule a task beyond the user's stated available window.
+- Put high-energy work in the user's first available high-energy block.
+- Put a task with a hard deadline early enough to leave recovery time.
+- Label assumptions such as commute, meetings, or task duration; ask before treating them as facts.
+- When time is insufficient, present a scope cut and a defer option. The user chooses.
+
+## Ranking rubric
+
+Score each candidate on urgency, impact, effort, and deadline risk. Use the rubric to explain ties, not to pretend the ranking is objective. Only tasks the user supplied may enter the plan.
+
 ```
 Morning (High energy)
   09:00–10:30 → [Most important task]
