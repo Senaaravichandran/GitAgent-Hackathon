@@ -14,6 +14,10 @@ foreach ($f in $files) {
 }
 Write-Host "OK: required paths"
 
+node scripts/check-contract.mjs
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Write-Host "OK: contract checks"
+
 npx --yes @shreyaskapale/gitagent@latest validate .
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
