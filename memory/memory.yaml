@@ -10,6 +10,13 @@ layers:
 update_triggers:
   - on_session_end
   - on_explicit_save
+confirmation:
+  required_for_new_preferences: true
+  required_for_sensitive_looking_content: true
+  deletion_requests_are_immediate: true
 archive_policy:
   max_entries: 500
   compress_after: 90d
+privacy:
+  allowed_categories: [anchors, priorities, deadlines, constraints, carry_forward, explicit_preferences]
+  forbidden_categories: [secrets, credentials, payment_data, health_data, identity_numbers, raw_transcripts, third_party_private_data]

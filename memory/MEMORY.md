@@ -19,6 +19,11 @@
 - Energy: 
 - Hard interruptions: 
 
+## Memory hygiene
+- Save only user-confirmed planning context.
+- Do not store secrets, sensitive personal data, or raw transcripts.
+- Delete or replace entries immediately when the user asks.
+
 ## Last session
 - **Ended:** 
 - **Carry forward:** 
