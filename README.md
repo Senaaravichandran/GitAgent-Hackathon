@@ -1,102 +1,121 @@
-# FocusFlow Agent
+# FocusFlow
 
-**Repository:** [github.com/Senaaravichandran/GitAgent-Hackathon](https://github.com/Senaaravichandran/GitAgent-Hackathon)
+FocusFlow is a git-native productivity agent for planning a realistic day, breaking down difficult work, recovering attention, and reviewing outcomes. Its identity, rules, skills, tools, workflows, memory policy, examples, and quality gates live in plain files that can be reviewed, forked, and adapted.
 
-> A git-native productivity agent built on the [GitAgent](https://github.com/open-gitagent/gitagent) open standard.  
-> Define once. Run anywhere.
+It is built for the GitAgent standard and is designed to run with any compatible host or LLM adapter.
 
-## The problem
+## Why FocusFlow exists
 
-Your productivity tools are scattered. Your AI assistant is locked inside one platform.  
-When you switch tools, you rewrite everything from scratch.
+Most productivity assistants mix planning, coaching, and judging progress in one opaque conversation. FocusFlow separates those jobs:
 
-FocusFlow lives in a Git repo. Its identity, rules, and skills are version-controlled plain text.  
-Fork it, customize it, run it on any LLM — without touching the logic.
+- **Planner** drafts a day plan and changes it only after confirmation.
+- **Task breaker** turns one vague task into three to five observable moves.
+- **Coach** helps with distraction, overwhelm, procrastination, and energy without changing the plan.
+- **Reviewer** gives a read-only comparison of planned versus completed work.
 
-## What it does
+The result is a smaller surface area, explicit tradeoffs, and a version history for the agent itself.
 
-- Builds a prioritized, time-boxed daily plan based on your energy and deadlines
-- Breaks overwhelming tasks into 3–5 concrete sub-tasks
-- Coaches you through distraction, procrastination, and mid-day crashes
-- Never lets you plan more than five priorities (by design)
-- Separates **planner / coach / reviewer** duties (see [`DUTIES.md`](DUTIES.md))
+## Core guarantees
 
-## Repo structure (GitAgent v0.1.0)
+- Starts planning with: **"What's the ONE thing you must finish today?"**
+- Plans no more than five daily priorities.
+- Uses 25-to-90 minute sprints, breaks, and one buffer block.
+- Keeps task breakdowns to three-to-five verb-led steps under 45 minutes each.
+- Uses the real clock before proposing same-day times.
+- Asks before changing a confirmed time, scope, or priority.
+- Never invents a user's task list or silently marks work complete.
+- Protects role boundaries and keeps memory optional, minimal, and privacy-aware.
 
-```
-GitAgent-Hackathon/
-├── agent.yaml              # Manifest: spec, model, skills, tools, runtime
-├── SOUL.md                 # Identity, tone, values
-├── RULES.md                # Hard constraints (must-always / must-never)
-├── DUTIES.md               # Segregation of duties (planner / coach / reviewer)
-├── AGENTS.md               # Fallback instructions for hosts without skill loading
-├── HACKATHON.md            # Demo script + submission checklist
-├── skills/
-│   ├── day-planner/SKILL.md
-│   ├── task-breaker/SKILL.md
-│   └── focus-coach/SKILL.md
-├── tools/
-│   ├── get-current-time.yaml
-│   └── list-tasks.yaml
-├── workflows/              # YAML flows (daily planning, breakdown)
-├── hooks/                  # hooks.yaml + scripts + bootstrap / teardown notes
-├── knowledge/              # Reference docs + index.yaml
-├── memory/                 # MEMORY.md + memory.yaml (runtime state)
-├── agents/                 # Lightweight role sub-agents (planner, coach, reviewer)
-├── examples/               # Good vs bad calibration snippets
-├── scripts/                # Local verify script (Windows)
-└── .github/workflows/      # CI: file checks + gitagent validate
-```
-
-## Clone and run
+## Quick start
 
 ```bash
 git clone https://github.com/Senaaravichandran/GitAgent-Hackathon.git
 cd GitAgent-Hackathon
 ```
 
-### Validate and export (no API key)
-
-Uses [`@shreyaskapale/gitagent`](https://www.npmjs.com/package/@shreyaskapale/gitagent) (recommended; `validate` / `export` work reliably):
+Validate the repository and export the portable system prompt without an API key:
 
 ```bash
 npx @shreyaskapale/gitagent@latest validate .
 npx @shreyaskapale/gitagent@latest export --format system-prompt -o focusflow-system-prompt.txt
-```
-
-Preview the bundled system prompt without calling a model:
-
-```bash
 npx @shreyaskapale/gitagent@latest run -d . -a prompt -p "Plan my day."
 ```
 
-### Run with an LLM (needs API key)
+For a hosted model adapter, copy `.env.example` to `.env`, add a provider key locally, and run the adapter command supported by your GitAgent host. Never commit `.env` or a real key.
 
-```bash
-cp .env.example .env
-# Set MISTRAL_API_KEY in .env
+## Local verification
 
-npx @shreyaskapale/gitagent@latest run -d . -a openai --base-url https://api.mistral.ai/v1 --model mistral-large-latest -p "Plan my day"
+Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/verify.ps1
 ```
 
-**Windows:** `skills/**/SKILL.md` must use **LF** line endings so the validator’s frontmatter regex matches — see [`.gitattributes`](.gitattributes).
+macOS/Linux:
 
-**Local smoke test (Windows):** `powershell -ExecutionPolicy Bypass -File scripts/verify.ps1`
+```bash
+bash scripts/verify.sh
+```
 
-## Why GitAgent?
+The checks verify the required file inventory, manifest wiring, skill frontmatter, role and safety invariants, memory size, obvious secret patterns, GitAgent validation, and system-prompt export.
 
-Every other productivity AI is locked inside an app.  
-FocusFlow is just files in a repo — reviewable, forkable, portable.  
-Change `SOUL.md` to tighten tone. Edit `RULES.md` to adjust boundaries.  
-`git diff` shows exactly what changed and when.
+## A 90-second demo
 
-## Hackathon
+Open [`examples/demo-script.md`](examples/demo-script.md). It contains four prompts and the exact signals to look for: planning, task breaking, focus recovery, and read-only review. The scenario fixtures in [`examples/scenarios/`](examples/scenarios/) make the expected behavior concrete without requiring a live model.
 
-Submission playbook and demo outline: **[`HACKATHON.md`](HACKATHON.md)**  
-Event: [GitAgent Hackathon (HackCulture)](https://hackculture.io/hackathons/gitagent-hackathon)
+## How the agent works
 
-CI runs on push: required paths + `gitagent validate` (see `.github/workflows/agent-structure.yml`).
+```text
+User intent
+    |
+    +--> planner --------> daily-planning workflow ----> draft + confirmation
+    |
+    +--> stuck task ------> task-breaker workflow ------> first move + confirmation
+    |
+    +--> distraction -----> focus-reentry workflow ----> one small re-entry action
+    |
+    +--> review request --> session-review workflow ---> facts + carry-forward candidates
+```
 
----
+The `get-current-time`, `list-tasks`, and `get-session-context` tools are read-only. The agent can reason from them, but it cannot use them as permission to rewrite a plan.
 
-Built for the GitAgent Hackathon (Lyzr AI / GitAgent community).
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `agent.yaml` | GitAgent manifest, model preferences, skills, tools, runtime, delegation, and metadata |
+| `SOUL.md` | Identity, voice, values, and quality bar |
+| `RULES.md` | Hard constraints and edge-case behavior |
+| `DUTIES.md` | Planner/coach/reviewer segregation of duties |
+| `AGENTS.md` | Fallback load order and host-independent runtime instructions |
+| `skills/` | Detailed activation rules, response formats, and role boundaries |
+| `agents/` | Lightweight role prompts and handoff contracts |
+| `tools/` | Read-only tool contracts and schemas |
+| `workflows/` | Ordered flows with dependencies and expected outputs |
+| `memory/` | Optional working memory and retention policy |
+| `knowledge/` | Reference material for breaks, planning, and privacy |
+| `examples/` | Demo script, good/bad calibration, and scenario fixtures |
+| `scripts/` | Cross-platform contract checks, validation, and prompt export |
+| `.github/` | CI quality gates, pull request template, and bug template |
+| `SECURITY.md` | Secret handling, privacy boundaries, and reporting guidance |
+| `docs/PROJECT_GUIDE.md` | Full file-by-file architecture and extension guide |
+
+## Customization
+
+1. Read `SOUL.md`, `RULES.md`, and `DUTIES.md` first.
+2. Adjust voice in `SOUL.md`.
+3. Adjust non-negotiable behavior in `RULES.md`.
+4. Extend a skill only when its role boundary remains clear.
+5. Add a scenario for any behavior change.
+6. Keep every new skill and tool listed in `agent.yaml`.
+7. Run the contract checker and GitAgent validator before committing.
+
+Do not turn memory into a task database or add sensitive personal data. See [`knowledge/privacy-and-boundaries.md`](knowledge/privacy-and-boundaries.md).
+
+## Project status
+
+Current manifest version: **1.2.0**. The milestone history is recorded in [`CHANGELOG.md`](CHANGELOG.md). The hackathon submission flow is in [`HACKATHON.md`](HACKATHON.md).
+
+## License
+
+FocusFlow is released under the [MIT License](LICENSE).
